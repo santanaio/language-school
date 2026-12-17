@@ -1,68 +1,100 @@
 <p align="center">
-  <img src="https://cdn-icons-png.flaticon.com/512/5968/5968517.png" width="200">
+  <img src="https://cdn-icons-png.flaticon.com/512/5968/5968517.png" width="110" alt="Language School">
 </p>
 
-<h3 align="center">Language School</h3>
+<h1 align="center">Language School</h1>
 
-<div align="center">
+<p align="center">
 
-[![Status](https://img.shields.io/badge/status-active-success.svg)](https://github.com/antonioclp/language-school) 
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/antonioclp/language-school.svg)](https://github.com/antonioclp/language-school)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](/LICENSE)
+![linguagem](https://img.shields.io/badge/linguagem-TypeScript-3178C6?logo=typescript&logoColor=white)
+![stack](https://img.shields.io/badge/stack-Next.js-000000?logo=nextdotjs&logoColor=white)
+![stack](https://img.shields.io/badge/stack-Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
+![stack](https://img.shields.io/badge/stack-MySQL-4479A1?logo=mysql&logoColor=white)
+![status](https://img.shields.io/badge/status-em%20desenvolvimento-DBAB09)
 
-</div>
+</p>
 
-> [!NOTE]\
-> Project that acts as a platform for accessing and managing student grades.
+> Plataforma para consultar e gerenciar as notas dos alunos de uma escola de idiomas.
 
-> [!IMPORTANT]\
-> In development.
+## Tecnologias
 
-### Usage
-> Use the development branch `branch/dev`
+| Camada | Tecnologias |
+| --- | --- |
+| Front-end | Next.js 14, React 18, TypeScript |
+| Back-end | Java 17, Spring Boot 3, Spring Data JPA |
+| Banco de dados | MySQL 8 (Docker Compose) |
+
+## Estrutura
+
+| Diretório | Descrição |
+| --- | --- |
+| `front-end/` | Aplicação Next.js |
+| `back-end/` | API REST em Spring Boot |
+
+## Rotas da API
+
+### Alunos
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| GET | `/students` | Lista os alunos |
+| POST | `/students` | Cadastra um aluno |
+| PUT | `/students/update/{registration}` | Atualiza um aluno |
+| DELETE | `/students/delete/{registration}` | Remove um aluno |
+
+## Requisitos
+
+- Node.js 20 ou superior
+- Java 17 e Maven
+- Docker e Docker Compose
+
+## Como executar
+
 ```bash
-git clone git@github.com:antonioclp/language-school.git
-
+git clone https://github.com/antonioclp/language-school.git
 cd language-school
 ```
 
-#### Front-end
-> Node version 20 or higher.
+Back-end:
+
+```bash
+cd back-end
+docker compose up -d
+./mvnw spring-boot:run
+```
+
+Front-end, em outro terminal:
+
 ```bash
 cd front-end
-
 npm install
-
 npm run dev
 ```
 
-#### Back-end
-> Use docker and docker-compose.
-```bash
-cd back-end
+Exemplo de corpo para `POST /students`:
 
-docker-compose up -d
-
-mvn spring-boot:run
-```
-
-
-| Route | Usage
-| --- | --- |
-| **GET: /students** | Get all students |
-| **POST: /students** | Register a student |
-| **PUT: /students/update/:registration** | Update a student |
-| **DELETE: /students/delete/:registration** | Delete a student with a name |
-
-##### Examples:
-> Thunder client or Insomnia - POST:
 ```json
 {
   "registration": 3,
-  "studentName": "Student",
+  "studentName": "Aluno",
   "averageGrade": 0,
   "englishGrade": 10,
   "portugueseGrade": 9,
   "japaneseGrade": 7
 }
 ```
+
+## Testes
+
+Os testes do back-end precisam do MySQL do `docker compose` em execução:
+
+```bash
+cd back-end
+./mvnw test
+```
+
+## Autoria
+
+Desenvolvido por **Antonio Santana**.
+
+[LinkedIn](https://www.linkedin.com/in/antoniosgn/) · [GitHub](https://github.com/antonioclp)
