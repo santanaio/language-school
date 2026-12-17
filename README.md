@@ -10,7 +10,7 @@
 ![stack](https://img.shields.io/badge/stack-Next.js-000000?logo=nextdotjs&logoColor=white)
 ![stack](https://img.shields.io/badge/stack-Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
 ![stack](https://img.shields.io/badge/stack-MySQL-4479A1?logo=mysql&logoColor=white)
-![status](https://img.shields.io/badge/status-em%20desenvolvimento-DBAB09)
+![status](https://img.shields.io/badge/status-parado-6E7781)
 
 </p>
 
